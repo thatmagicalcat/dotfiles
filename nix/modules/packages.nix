@@ -4,7 +4,7 @@
   environment.systemPackages = with pkgs; [
     neovim
     git
-    swww
+    awww
     kitty
     fish
     wget
@@ -27,7 +27,7 @@
     libnotify
     brightnessctl
     bc
-    youtube-music
+    pear-desktop
     copyq
     mpv
     eog
@@ -67,16 +67,16 @@
     zig
     zls
     # signal-desktop-bin
-    wine
-    wine64
-    winetricks
-    wineWowPackages.full
-    tor-browser
+    # wine
+    # wine64
+    # winetricks
+    # wineWow64Packages.full
+    # tor-browser
     qpwgraph
     man-pages
     ani-cli
-    osu-lazer-bin
-    emacs
+    # osu-lazer-bin
+    # emacs
     file
     # maturin
     basedpyright
@@ -84,14 +84,14 @@
     v4l-utils
     galculator
     easyeffects
-    qt5.qtwayland
+    # qt5.qtwayland
     pkgconf
     rofi
     tealdeer
     tmux
     btop
-    sbcl
-    rlwrap
+    # sbcl
+    # rlwrap
     wasm-pack
     # ghostty
     waybar
@@ -104,15 +104,14 @@
     vulkan-headers
     vulkan-loader
     vulkan-tools
-    gemini-cli
+    # gemini-cli
     wlrctl
     unzip
     unrar-wrapper
-    wgsl-analyzer
-    zed-editor
-    typescript-language-server
+    # wgsl-analyzer
+    # zed-editor
+    # typescript-language-server
     bun
-    # nodejs_24
     swaybg
     playerctl
     jq
@@ -120,10 +119,10 @@
     pipes
     xwayland-satellite
     nasm
-    fasm
-    wtype
-    keyd
-    waydroid
+    # fasm
+    # wtype
+    # keyd
+    # waydroid
     luarocks
     graphviz
     fd
@@ -131,34 +130,29 @@
     grub2
     xorriso
     jujutsu
-    zathura
-    tinygo
-    texlab
+    # zathura
+    # tinygo
+    # texlab
     fzf
-    brotli
-    sunshine
-    nodejs_20
-    rclone
-    rclone-ui
     vesktop
     gh
-    ormolu
+    # ormolu
     bubblewrap
     nil
     lua-language-server
     go
-    obsidian
+    # obsidian
     telegram-desktop
     elan
-    opencode
+    unstable.opencode
 
-    (texlive.withPackages (ps: with ps; [
-        scheme-basic
-        darkmode
-        latexmk
-        latexindent
-        # other packages
-    ]))
+    # (texlive.withPackages (ps: with ps; [
+    #     scheme-basic
+    #     darkmode
+    #     latexmk
+    #     latexindent
+    #     # other packages
+    # ]))
 
     # inputs.ytm-player.packages.${system}.default
     inputs.zen-browser.packages."x86_64-linux".beta
@@ -174,25 +168,23 @@
     nix-direnv.enable = true;
   };
 
-  programs.adb.enable = true;
-
   # programs.voxtype = {
     # enable = true;
     # package = inputs.voxtype.packages."x86_64-linux".onnx;
   # };
 
-  virtualisation.waydroid = {
-    enable = true;
-    package = pkgs.waydroid.overrideAttrs (old: {
-      postPatch = (old.postPatch or "") + ''
-        sed -i 's/LXC_USE_NFT="false"/LXC_USE_NFT="true"/' data/scripts/waydroid-net.sh
-      '';
-      postFixup = (old.postFixup or "") + ''
-        wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
-          --prefix PATH ":" ${pkgs.lib.makeBinPath [ pkgs.nftables ]}
-      '';
-    });
-  };
+  # virtualisation.waydroid = {
+  #   enable = true;
+  #   package = pkgs.waydroid.overrideAttrs (old: {
+  #     postPatch = (old.postPatch or "") + ''
+  #       sed -i 's/LXC_USE_NFT="false"/LXC_USE_NFT="true"/' data/scripts/waydroid-net.sh
+  #     '';
+  #     postFixup = (old.postFixup or "") + ''
+  #       wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
+  #         --prefix PATH ":" ${pkgs.lib.makeBinPath [ pkgs.nftables ]}
+  #     '';
+  #   });
+  # };
 
   networking.firewall.trustedInterfaces = [ "waydroid0" ];
   boot.kernel.sysctl = {

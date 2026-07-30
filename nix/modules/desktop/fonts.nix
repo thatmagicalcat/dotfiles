@@ -9,7 +9,7 @@
     noto-fonts-color-emoji
     twemoji-color-font
     corefonts
-    google-fonts
+    # google-fonts
   ];
 
   fonts.fontconfig = {

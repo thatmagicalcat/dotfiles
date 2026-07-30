@@ -30,5 +30,3 @@ export PATH="$PATH":"$ANDROID_SDK_ROOT/emulator"
 # export PATH="$PATH":"$HOME/Apps/zig-x86_64-linux-0.15.1"
 
 set -p PATH ~/.cargo/bin
-
-source $HOME/.config/fish/keys.fish
