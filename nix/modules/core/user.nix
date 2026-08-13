@@ -19,6 +19,8 @@
     isNormalUser = true;
     description = "thatmagicalcat";
     extraGroups = [
+      "video"
+      "uinput"
       "networkmanager"
       "wheel"
       "seat"

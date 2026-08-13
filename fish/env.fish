@@ -18,6 +18,7 @@ export BINDGEN_EXTRA_CLANG_ARGS="--target=x86_64-unknown-linux-gnu"
 export RUSTC_WRAPPER=sccache
 export FLYCTL_INSTALL="/home/thatmagicalcat/.fly"
 
+export PATH="$PATH":"$HOME/.bun/bin"
 export PATH="$PATH":"$HOME/Apps/bin"
 export PATH="$PATH":"$HOME/.local/share/gem/ruby/3.4.0/bin"
 export PATH="$PATH":"$HOME/.pub-cache/bin"

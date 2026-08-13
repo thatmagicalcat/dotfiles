@@ -139,6 +139,7 @@
     gh
     # ormolu
     bubblewrap
+    wayvnc
     nil
     lua-language-server
     go
@@ -147,7 +148,12 @@
     elan
     jdk21
     android-tools
+    nodejs_26
+
     unstable.opencode
+    unstable.pi-coding-agent
+
+    # gnirehtet
 
     # (texlive.withPackages (ps: with ps; [
     #     scheme-basic
