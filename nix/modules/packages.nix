@@ -108,7 +108,7 @@
     wlrctl
     unzip
     unrar-wrapper
-    # wgsl-analyzer
+    wgsl-analyzer
     # zed-editor
     # typescript-language-server
     bun
@@ -117,7 +117,7 @@
     jq
     gnome-keyring
     pipes
-    xwayland-satellite
+    # xwayland-satellite
     nasm
     # fasm
     # wtype
@@ -144,6 +144,8 @@
     # obsidian
     telegram-desktop
     elan
+    jdk21
+    android-tools
     unstable.opencode
 
     # (texlive.withPackages (ps: with ps; [
