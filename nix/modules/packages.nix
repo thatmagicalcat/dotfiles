@@ -79,6 +79,7 @@
     # emacs
     file
     # maturin
+    weylus
     basedpyright
     pyrefly
     v4l-utils
