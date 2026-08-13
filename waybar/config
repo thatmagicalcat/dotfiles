@@ -1,5 +1,6 @@
 {
     "layer": "top",
+    "output": "eDP-1",
     "position": "left",
     "width": 30,
     "modules-left": ["battery", "custom/spacer", "tray"],
