@@ -1,4 +1,4 @@
-{ pkgs, unstable, inputs, ... }:
+{ pkgs, unstable, pi-jail, inputs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -150,6 +150,7 @@
     android-tools
     nodejs_26
 
+    pi-jail.packages.x86_64-linux.pi-jail
     unstable.opencode
     unstable.pi-coding-agent
 

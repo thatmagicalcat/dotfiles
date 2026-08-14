@@ -9,11 +9,6 @@
       url = "github:0xc000022070/zen-browser-flake/beta";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # ytm-player = {
-    #   url = "github:peternaame-boop/ytm-player";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
   };
 
   outputs =
@@ -27,6 +22,7 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       unstable = nixpkgs-unstable.legacyPackages.${system};
+      pi-jail = import ./pi-jail.nix { inherit pkgs; };
     in
     {
       nixosConfigurations.DELTA = nixpkgs.lib.nixosSystem {
@@ -34,7 +30,7 @@
         modules = [
           ./hosts/DELTA
         ];
-        specialArgs = { inherit inputs; inherit unstable; };
+        specialArgs = { inherit inputs; inherit unstable; inherit pi-jail; };
       };
     };
 }
