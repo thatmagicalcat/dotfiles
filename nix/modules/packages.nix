@@ -152,7 +152,6 @@
 
     pi-jail.packages.x86_64-linux.pi-jail
     unstable.opencode
-    unstable.pi-coding-agent
 
     # gnirehtet
 
