@@ -1,4 +1,10 @@
-{ pkgs, unstable, pi-jail, inputs, ... }:
+{
+  pkgs,
+  unstable,
+  pi-jail,
+  inputs,
+  ...
+}:
 
 {
   environment.systemPackages = with pkgs; [
@@ -34,7 +40,8 @@
     imagemagick
     cava
     libqalculate
-    clang
+    llvmPackages_20.bintools-unwrapped
+    llvmPackages_20.clang-unwrapped
     gcc
     mold
     kdePackages.dolphin
@@ -71,10 +78,9 @@
     # wine64
     # winetricks
     # wineWow64Packages.full
-    # tor-browser
+    tor-browser
     qpwgraph
     man-pages
-    ani-cli
     # osu-lazer-bin
     # emacs
     file
@@ -118,7 +124,8 @@
     jq
     gnome-keyring
     pipes
-    # xwayland-satellite
+    xwayland-satellite
+    xwayland-run
     nasm
     # fasm
     # wtype
@@ -149,9 +156,17 @@
     jdk21
     android-tools
     nodejs_26
+    marksman
+    kotlin
+    kdePackages.okular
+    gearlever
+    arduino-ide
+    arduino-cli
+    tesseract
 
-    pi-jail.packages.x86_64-linux.pi-jail
+    unstable.pi-coding-agent
     unstable.opencode
+    unstable.ani-cli
 
     # gnirehtet
 
@@ -178,8 +193,8 @@
   };
 
   # programs.voxtype = {
-    # enable = true;
-    # package = inputs.voxtype.packages."x86_64-linux".onnx;
+  # enable = true;
+  # package = inputs.voxtype.packages."x86_64-linux".onnx;
   # };
 
   # virtualisation.waydroid = {
@@ -194,6 +209,14 @@
   #     '';
   #   });
   # };
+
+  programs.appimage.enable = true;
+  programs.appimage.binfmt = true;
+  programs.appimage.package = pkgs.appimage-run.override {
+    extraPkgs = pkgs: [
+      pkgs.alsa-lib
+    ];
+  };
 
   networking.firewall.trustedInterfaces = [ "waydroid0" ];
   boot.kernel.sysctl = {

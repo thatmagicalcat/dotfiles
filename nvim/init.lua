@@ -11,6 +11,7 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHo
 })
 
 vim.loader.enable()
+vim.opt.exrc = true
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.expandtab = true

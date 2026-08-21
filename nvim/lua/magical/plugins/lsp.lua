@@ -145,6 +145,8 @@ return {
         })
 
         vim.lsp.enable({
+            "marksman",
+            "kotlin_language_server",
             "lua_ls",
             "qmlls",
             "nil_ls",

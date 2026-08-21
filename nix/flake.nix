@@ -22,7 +22,7 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       unstable = nixpkgs-unstable.legacyPackages.${system};
-      pi-jail = import ./pi-jail.nix { inherit pkgs; };
+      pi-jail = import ./pi-jail.nix { inherit unstable; };
     in
     {
       nixosConfigurations.DELTA = nixpkgs.lib.nixosSystem {

@@ -1,18 +1,19 @@
 {
-  pkgs ? import <nixpkgs> { },
+  unstable,
   jail-nix ? (
-    import (pkgs.fetchFromSourcehut {
+    import (unstable.fetchFromSourcehut {
       owner = "~alexdavid";
       repo = "jail.nix";
       rev = "404e7da9da5ab9aa643666682b2ba1312fa5fbe8";
       sha256 = "sha256-YsEjjdOsGEzTeD+iT7ONh071BqWAOQWpzYVei3okAXE=";
-    }) { inherit pkgs; }
+    }) { inherit unstable; }
   ),
+  ...
 }:
 
 let
-  jail = jail-nix.init pkgs;
-  piAgent = pkgs.pi-coding-agent;
+  jail = jail-nix.init unstable;
+  piAgent = unstable.pi-coding-agent;
 
   piJail = jail "pi" piAgent (
     with jail.combinators;

@@ -102,48 +102,8 @@ if status --is-interactive && type -q tinyfetch
     greeter
 end
 
-function yplay
-    set -l query (read -P "Search YouTube: ")
-    if test -z "$query"
-        echo "No search query given."
-        return
-    end
-
-    set -l url (yt-dlp "ytsearch10:$query" --flat-playlist --print "%(title)s | https://youtu.be/%(id)s" | fzf | cut -d'|' -f2 | string trim)
-
-    if test -z "$url"
-        echo "No selection made."
-        return
-    end
-
-    mpv --no-video (yt-dlp -f bestaudio -g $url)
-end
-
-function ydownload
-    set -l query (read -P "Search YouTube: ")
-    if test -z "$query"
-        echo "No search query given."
-        return
-    end
-
-    set -l url (yt-dlp "ytsearch10:$query" --flat-playlist --print "%(title)s | https://youtu.be/%(id)s" | fzf | cut -d'|' -f2 | string trim)
-
-    if test -z "$url"
-        echo "No selection made."
-        return
-    end
-
-    echo "Downloading audio from: $url"
-
-    yt-dlp \
-        -f bestaudio \
-        --extract-audio \
-        --audio-format mp3 \
-        --audio-quality 0 \
-        --embed-thumbnail \
-        --add-metadata \
-        --output "$HOME/Music/%(title)s.%(ext)s" \
-        $url
+function mirror
+    adb -s HGAMKE18 reverse tcp:5900 tcp:5900 && wayvnc --output=HDMI-A-1 0.0.0.0 5900 --render-cursor -g -f 60; adb kill-server
 end
 
 set -x MANPAGER bat
