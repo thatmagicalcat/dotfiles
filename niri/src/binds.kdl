@@ -250,7 +250,10 @@ binds {
 
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
-    Mod+P { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/monitoroff.sh"; }
+    Mod+Shift+P { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/monitoroff.sh" "on"; }
+    Mod+P { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/monitoroff.sh" "off"; }
+
+    // Mod+P { power-off-monitors; }
 
     Mod+A { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/ocr.sh"; }
 }

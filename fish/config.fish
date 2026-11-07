@@ -130,3 +130,6 @@ source $HOME/.config/fish/completions/*.fish
 # terminal-wakatime init fish | source
 
 direnv hook fish | source
+
+# opencode
+fish_add_path /home/thatmagicalcat/.opencode/bin

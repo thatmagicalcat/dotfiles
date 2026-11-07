@@ -163,9 +163,11 @@
     arduino-ide
     arduino-cli
     tesseract
+    progress
+    # docker
+    # technitium-dns-server
 
     unstable.pi-coding-agent
-    unstable.opencode
     unstable.ani-cli
 
     # gnirehtet

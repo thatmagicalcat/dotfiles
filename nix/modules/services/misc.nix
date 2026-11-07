@@ -12,6 +12,7 @@
   #   openFirewall = true;
   # };
 
+  services.flatpak.enable = true;
   services.xserver.xkb = {
     layout = "us";
     variant = "";
@@ -25,6 +26,8 @@
     nssmdns4 = true;
     openFirewall = true;
   };
+
+  # services.technitium-dns-server.enable = true;
 
   hardware.graphics = {
     enable = true;

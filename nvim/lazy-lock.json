@@ -1,4 +1,5 @@
 {
+  "AssemblyForNeovim": { "branch": "main", "commit": "58a471ec97fb5987eca2b955fd2cba8693a414f6" },
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
   "conform.nvim": { "branch": "master", "commit": "619363c30309d29ffa631e67c8183f2a72caa373" },
   "copilot.vim": { "branch": "release", "commit": "a12fd5672110c8aa7e3c8419e28c96943ca179be" },
