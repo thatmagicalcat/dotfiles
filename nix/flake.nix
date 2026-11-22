@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake/beta";
@@ -15,14 +14,11 @@
     {
       self,
       nixpkgs,
-      nixpkgs-unstable,
       ...
     }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      unstable = nixpkgs-unstable.legacyPackages.${system};
-      pi-jail = import ./pi-jail.nix { inherit unstable; };
     in
     {
       nixosConfigurations.DELTA = nixpkgs.lib.nixosSystem {
@@ -30,7 +26,7 @@
         modules = [
           ./hosts/DELTA
         ];
-        specialArgs = { inherit inputs; inherit unstable; inherit pi-jail; };
+        specialArgs = { inherit inputs; };
       };
     };
 }

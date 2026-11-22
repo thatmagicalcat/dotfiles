@@ -1,7 +1,5 @@
 {
   pkgs,
-  unstable,
-  pi-jail,
   inputs,
   ...
 }:
@@ -40,8 +38,8 @@
     imagemagick
     cava
     libqalculate
-    llvmPackages_20.bintools-unwrapped
-    llvmPackages_20.clang-unwrapped
+    # llvmPackages_20.bintools-unwrapped
+    # llvmPackages_20.clang-unwrapped
     gcc
     mold
     kdePackages.dolphin
@@ -62,8 +60,7 @@
     raylib
     cmake
     gnumake
-    llvmPackages_21.clang-tools
-    lldb
+    # llvmPackages_21.clang-tools
     # glfw3
     # wofi
     # fuzzel
@@ -71,14 +68,12 @@
     qtscrcpy
     scrcpy
     ncdu
-    zig
+    # zig
     zls
     # signal-desktop-bin
-    # wine
-    # wine64
     # winetricks
     # wineWow64Packages.full
-    tor-browser
+    # tor-browser
     qpwgraph
     man-pages
     # osu-lazer-bin
@@ -104,7 +99,7 @@
     waybar
     # neovide
     hyperfine
-    inkscape
+    # inkscape
     gpu-screen-recorder-gtk
     flameshot
     alsa-lib
@@ -149,26 +144,24 @@
     wayvnc
     nil
     lua-language-server
-    go
+    # go
     # obsidian
-    telegram-desktop
+    # telegram-desktop
     elan
-    jdk21
-    android-tools
+    # jdk21
+    # android-tools
     nodejs_26
     marksman
-    kotlin
+    # kotlin
     kdePackages.okular
     gearlever
-    arduino-ide
-    arduino-cli
+    # arduino-ide
+    # arduino-cli
     tesseract
     progress
+    # spotify
     # docker
     # technitium-dns-server
-
-    unstable.pi-coding-agent
-    unstable.ani-cli
 
     # gnirehtet
 
@@ -183,12 +176,11 @@
     # inputs.ytm-player.packages.${system}.default
     inputs.zen-browser.packages."x86_64-linux".beta
     # inputs.nil.packages."x86_64-linux".default
-
-    # unstable.voxtype
   ];
 
   qt.enable = true;
 
+  programs.firejail.enable = true;
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
