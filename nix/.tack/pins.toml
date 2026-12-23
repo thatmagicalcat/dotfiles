@@ -1,0 +1,42 @@
+# Dependency pins for this flake. pins.toml states intent and is tracked.
+# .tack/pins.lock.json names exact commits, stays out of git (see
+# .gitignore in this directory), and is rewritten locally by
+# `tack update`. ../flake.nix reads the pins through `import ./.tack`.
+
+[shorturls]
+gh = "github:{path}"
+
+[inputs.agent]
+# Rev held at the commit the old flake.lock pinned, so converting the
+# inputs block to pins moves nothing. A bump names the new rev here,
+# then runs `tack update agent` to relock.
+url = "gh:thatmagicalcat/agent/360f9f3b818c2fd697950c7d3706397dc16f900c"
+
+[inputs.agent.follows]
+nixpkgs = "nixpkgs-unstable-small"
+
+[inputs.llm-agents]
+# Rev-pinned in the URL, matching the rev the agent flake pins, so this
+# Orca package is the exact one the agent wrapper puts on Pi's PATH.
+url = "gh:numtide/llm-agents.nix/413e23fe4d8be2d4316dfb80a2049beefc77c26a"
+
+[inputs.nixpkgs]
+# The nixos-26.05 release tarball, not the branch: the github archive of
+# the same rev hashes to a different tree, which moves DELTA's drvPath.
+# The .tar.xz spelling is the same release tree; tack 1.0 rejects .zst.
+# A bump names the new release URL here, then runs `tack update nixpkgs`.
+# tack records no lastModified for tarball pins, so seed the nixpkgs lock
+# entry with the release epoch (1797892221 for the URL below, the value
+# the old flake.lock carried) before running update; update preserves a
+# seeded entry it reports unchanged, and without it the nixpkgs version
+# date falls to 1980 and DELTA's drvPath moves.
+url = "https://releases.nixos.org/nixos/26.05/nixos-26.05.16219.d2459b10f99a/nixexprs.tar.xz"
+
+[inputs.nixpkgs-unstable-small]
+url = "gh:NixOS/nixpkgs/nixos-unstable-small"
+
+[inputs.zen-browser]
+url = "gh:0xc000022070/zen-browser-flake/beta"
+
+[inputs.zen-browser.follows]
+nixpkgs = "nixpkgs"
