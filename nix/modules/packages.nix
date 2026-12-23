@@ -180,6 +180,10 @@ in
 
     # inputs.ytm-player.packages.${system}.default
     inputs.zen-browser.packages."x86_64-linux".beta
+    # Pinned 26.05 has t3code 0.0.24 without the `t3` command; unstable
+    # carries the current release (t3 + t3code-desktop). Upstream docs:
+    # https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md
+    inputs.nixpkgs-unstable.legacyPackages."x86_64-linux".t3code
     # inputs.nil.packages."x86_64-linux".default
   ];
 

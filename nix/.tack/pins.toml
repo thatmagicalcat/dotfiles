@@ -35,6 +35,12 @@ url = "https://releases.nixos.org/nixos/26.05/nixos-26.05.16219.d2459b10f99a/nix
 [inputs.nixpkgs-unstable-small]
 url = "gh:NixOS/nixpkgs/nixos-unstable-small"
 
+[inputs.nixpkgs-unstable]
+# Only for t3code (see modules/packages.nix): the pinned 26.05 release
+# ships t3code 0.0.24 without the `t3` command. A bump names the new
+# rev or branch here, then runs `tack update nixpkgs-unstable`.
+url = "gh:NixOS/nixpkgs/nixos-unstable"
+
 [inputs.zen-browser]
 url = "gh:0xc000022070/zen-browser-flake/beta"
 
