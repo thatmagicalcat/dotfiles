@@ -18,9 +18,17 @@
     }@inputs:
     let
       system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
+      # allowUnfree matches the host config (modules/core/nix.nix); the
+      # packages output below needs it for Discord's license.
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     in
     {
+      packages.${system}.sunbird-discord-phoenix =
+        pkgs.callPackage ./pkgs/sunbird-discord-phoenix.nix { };
+
       nixosConfigurations.DELTA = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [

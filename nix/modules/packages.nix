@@ -4,6 +4,10 @@
   ...
 }:
 
+let
+  # Pins and update notes live in the package file.
+  sunbirdDiscordPhoenix = pkgs.callPackage ../pkgs/sunbird-discord-phoenix.nix { };
+in
 {
   environment.systemPackages = with pkgs; [
     neovim
@@ -138,6 +142,7 @@
     # texlab
     fzf
     vesktop
+    sunbirdDiscordPhoenix
     gh
     # ormolu
     bubblewrap
