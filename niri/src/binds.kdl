@@ -3,7 +3,7 @@ binds {
 
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty" "--single-instance"; }
     // Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty" "msg" "create-window"; }
-    Mod+D hotkey-overlay-title="Run an Application: tofi" { spawn "bash" "-c" "$(tofi-run)"; }
+    Mod+D hotkey-overlay-title="Run an Application: tofi" { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/tofi-combined.sh"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     Mod+O { spawn "pavucontrol" "--tab=3"; }
