@@ -1,0 +1,5 @@
+{
+  "plugin": [
+    "file:///home/thatmagicalcat/.config/opencode/plugins/orca-opencode-status-tui/tui.js"
+  ]
+}

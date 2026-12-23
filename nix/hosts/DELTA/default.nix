@@ -22,6 +22,7 @@
     ../../modules/services/battery.nix
     ../../modules/services/autocpufreq.nix
     ../../modules/services/undervolt.nix
+    ../../modules/services/agent.nix
 
     ../../modules/packages.nix
   ];

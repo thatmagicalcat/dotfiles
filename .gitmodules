@@ -1,0 +1,3 @@
+[submodule "apps/pi/agent"]
+	path = apps/pi/agent
+	url = https://github.com/thatmagicalcat/agent

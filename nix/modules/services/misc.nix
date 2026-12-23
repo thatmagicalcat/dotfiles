@@ -37,7 +37,12 @@
     ];
   };
 
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    # Discord (installed outside Nix, via Sunbird) is dynamically linked
+    # against libxkbcommon, which isn't in nix-ld's default library set.
+    libraries = with pkgs; [ libxkbcommon ];
+  };
   programs.gpu-screen-recorder.enable = true;
   programs.dconf.enable = true;
   programs.kdeconnect.enable = true;
