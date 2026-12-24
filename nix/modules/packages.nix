@@ -181,10 +181,15 @@ in
 
     # inputs.ytm-player.packages.${system}.default
     inputs.zen-browser.packages."x86_64-linux".beta
-    # Pinned 26.05 has t3code 0.0.24 without the `t3` command; unstable
-    # carries the current release (t3 + t3code-desktop). Upstream docs:
+    # Pinned 26.05 has t3code 0.0.24 without the `t3` command. The
+    # nixos-unstable branch itself still carries 0.1.8, so use the
+    # already-pinned nixpkgs-unstable-small (0.1.17+). Upstream docs:
     # https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md
-    inputs.nixpkgs-unstable.legacyPackages."x86_64-linux".t3code
+    # enableCodex = false: T3 Code drives the already-installed pi/opencode
+    # instead of bundling Codex (several GB) on its PATH.
+    (inputs.nixpkgs-unstable-small.legacyPackages."x86_64-linux".t3code.override {
+      enableCodex = false;
+    })
     # inputs.nil.packages."x86_64-linux".default
   ];
 

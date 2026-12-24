@@ -7,6 +7,7 @@
   # networking.firewall.enable = false;
   networking.firewall.allowedTCPPorts = [ 
     22
+    6768
     47984
     47989
     47990
