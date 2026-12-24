@@ -127,7 +127,8 @@ in
     xwayland-run
     nasm
     # fasm
-    # wtype
+    whisper-cpp
+    wtype
     # keyd
     # waydroid
     luarocks

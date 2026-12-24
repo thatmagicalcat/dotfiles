@@ -259,4 +259,6 @@ binds {
     // Mod+P { power-off-monitors; }
 
     Mod+A { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/ocr.sh"; }
+
+    Ctrl+Alt+Space hotkey-overlay-title="Voice typing: toggle dictation" { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/voice-typing.sh"; }
 }
