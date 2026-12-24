@@ -62,6 +62,7 @@ binds {
 
     // Toggle waybar
     Mod+B { spawn "pkill" "-USR1" "waybar";}
+    Mod+Shift+B hotkey-overlay-title="Bluetooth" { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/bluetooth.sh"; }
 
     // Mod+Shift+Left  { focus-monitor-left; }
     // Mod+Shift+Down  { focus-monitor-down; }
