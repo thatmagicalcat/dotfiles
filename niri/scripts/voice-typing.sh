@@ -44,6 +44,7 @@ if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
         sleep 0.1
     done
     rm -f "$PIDFILE"
+    notify-send --expire-time=1000 "Voice typing" "Recording stopped"
     [ -f "$MODEL" ] || { notify-send --expire-time=3000 "Voice typing" "Model not found"; exit 1; }
     text=$(transcribe "$WAV")
     [ -n "$text" ] || { notify-send --expire-time=2000 "Voice typing" "No speech recognized"; exit 1; }
