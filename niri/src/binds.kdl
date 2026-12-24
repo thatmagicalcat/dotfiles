@@ -8,6 +8,7 @@ binds {
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     Mod+O { spawn "pavucontrol" "--tab=3"; }
+    Mod+Shift+A hotkey-overlay-title="Switch audio output/input" { spawn "/home/thatmagicalcat/dotfiles/niri/scripts/audio-switch.sh"; }
     Mod+F7 { spawn "bash" "-c" "pkill -USR1 waybar && triangles --anim-time 0.6 && pkill -USR1 waybar"; }
     XF86Launch1 { spawn "triangles" "--mode" "interactive" "--radius" "300" "--alpha" "0"; }
 
