@@ -127,7 +127,7 @@ in
     xwayland-run
     nasm
     # fasm
-    whisper-cpp-vulkan
+    whisper-cpp
     wtype
     # keyd
     # waydroid
